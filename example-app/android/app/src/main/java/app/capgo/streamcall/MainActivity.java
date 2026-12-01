@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.content.Intent;
 import android.util.Log;
 
+import androidx.activity.EdgeToEdge;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -14,6 +15,7 @@ public class MainActivity extends BridgeActivity {
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+    EdgeToEdge.enable(this);
     // Log the initial intent
     Intent intent = getIntent();
     logIntent(intent);
