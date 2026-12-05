@@ -27,7 +27,9 @@ import android.widget.FrameLayout
 import java.lang.ref.WeakReference
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.collectAsState
@@ -620,7 +622,10 @@ class StreamCallPlugin : Plugin() {
 
           val currentLocal by activeCall.state.me.collectAsStateWithLifecycle()
 
-          Box(modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)) {
+          // Keep the call UI out of the status bar, navigation bar and display cutout
+          // (punch-hole cameras on foldable inner/cover screens, landscape notches). Compose
+          // re-reads these insets on every layout, so a fold, unfold or rotation relayouts it.
+          Box(modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout))) {
             CallContent(
               call = activeCall,
               enableInPictureInPicture = false,
