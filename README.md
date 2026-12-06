@@ -69,9 +69,9 @@ No plugin API was removed: the JavaScript API of v9 is the same as v8.
 
 ## Foldables, tablets and split screen
 
-The call UI stays inside the safe area on folded and unfolded screens.
+The call UI pads itself inside the safe area on folded and unfolded screens.
 
-- **iPhone Duo**: tested on the iPhone Duo simulator (iOS 27.2) on the folded cover screen, the unfolded inner screen, and through a live fold and unfold.
+- **iPhone Duo**: the example screen and its login alert were tested on the iPhone Duo simulator (iOS 27.2) folded, unfolded and through a live fold. A live call needs a Stream account and was not part of that run.
 - **Android foldables (Galaxy Z Fold, Pixel Fold), tablets and multi-window**: the call overlay pads the system bar and display cutout insets, re-read on every fold, unfold or rotation.
 
 ## Installation
