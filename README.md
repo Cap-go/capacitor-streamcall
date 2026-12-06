@@ -30,7 +30,7 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 
 ## Key features
 
-- **Foldable ready**: tested on iPhone Duo folded, unfolded and while folding. See [Foldables, tablets and split screen](#foldables-tablets-and-split-screen).
+- **Foldable ready**: tested on iPhone Duo. See [Foldables, tablets and split screen](#foldables-tablets-and-split-screen).
 - **Sessions**: `login()` and `logout()` with a Stream user token.
 - **Calls**: `call()`, `acceptCall()`, `rejectCall()` and `endCall()`, with `callEvent` and `incomingCall` listeners.
 - **Media controls**: `setMicrophoneEnabled()`, `setCameraEnabled()`, `switchCamera()` and `setSpeaker()`.
@@ -71,8 +71,8 @@ No plugin API was removed: the JavaScript API of v9 is the same as v8.
 
 The call UI stays inside the safe area on folded and unfolded screens.
 
-- **iPhone Duo**: tested on the folded cover screen, the unfolded inner screen, and while folding and unfolding live.
-- **Android foldables (Galaxy Z Fold, Pixel Fold), tablets and multi-window**: The plugin follows the live window size instead of a size cached at launch.
+- **iPhone Duo**: tested on the iPhone Duo simulator (iOS 27.2) on the folded cover screen, the unfolded inner screen, and through a live fold and unfold.
+- **Android foldables (Galaxy Z Fold, Pixel Fold), tablets and multi-window**: the call overlay pads the system bar and display cutout insets, re-read on every fold, unfold or rotation.
 
 ## Installation
 
