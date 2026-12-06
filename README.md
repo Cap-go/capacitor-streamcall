@@ -69,7 +69,7 @@ No plugin API was removed: the JavaScript API of v9 is the same as v8.
 
 ## Foldables, tablets and split screen
 
-The call UI pads itself inside the safe area on folded and unfolded screens.
+On iOS and Android, the native call UI pads itself inside the safe area on folded and unfolded screens. On web, the plugin adds video to your `magicDivId` element without safe-area padding, so give that element `env(safe-area-inset-*)` padding yourself if it is edge-to-edge.
 
 - **iPhone Duo**: the example screen and its login alert were tested on the iPhone Duo simulator (iOS 27.2) folded, unfolded and through a live fold. A live call needs a Stream account and was not part of that run.
 - **Android foldables (Galaxy Z Fold, Pixel Fold), tablets and multi-window**: the call overlay pads the system bar and display cutout insets, re-read on every fold, unfold or rotation.
