@@ -30,6 +30,7 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 
 ## Key features
 
+- **Foldable ready**: tested on iPhone Duo. See [Foldables, tablets and split screen](#foldables-tablets-and-split-screen).
 - **Sessions**: `login()` and `logout()` with a Stream user token.
 - **Calls**: `call()`, `acceptCall()`, `rejectCall()` and `endCall()`, with `callEvent` and `incomingCall` listeners.
 - **Media controls**: `setMicrophoneEnabled()`, `setCameraEnabled()`, `switchCamera()` and `setSpeaker()`.
@@ -65,6 +66,13 @@ npx cap sync
 Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
 
 No plugin API was removed: the JavaScript API of v9 is the same as v8.
+
+## Foldables, tablets and split screen
+
+On iOS and Android, the native call UI pads itself inside the safe area on folded and unfolded screens. On web, the plugin adds video to your `magicDivId` element without safe-area padding, so give that element `env(safe-area-inset-*)` padding yourself if it is edge-to-edge.
+
+- **iPhone Duo**: the example screen and its login alert were tested on the iPhone Duo simulator (iOS 27.2) folded, unfolded and through a live fold. A live call needs a Stream account and was not part of that run.
+- **Android foldables (Galaxy Z Fold, Pixel Fold), tablets and multi-window**: the call overlay pads the system bar and display cutout insets, re-read on every fold, unfold or rotation.
 
 ## Installation
 

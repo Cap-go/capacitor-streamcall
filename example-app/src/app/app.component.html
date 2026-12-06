@@ -1,7 +1,7 @@
 <ion-app>
   <ion-router-outlet *ngIf="!isInCall"></ion-router-outlet>
   <div *ngIf="isInCall" style="width: 100%; height: 100%; position: relative;">
-    <div style="position: absolute; bottom: 10%; left: 0; width: 100%; height: 40px; display: flex; justify-content: center; align-items: center; gap: 16px;">
+    <div style="position: absolute; bottom: calc(10% + env(safe-area-inset-bottom)); left: env(safe-area-inset-left); right: env(safe-area-inset-right); height: 40px; display: flex; justify-content: center; align-items: center; gap: 16px;">
       <ion-button [color]="isMuted ? 'medium' : 'primary'" (click)="toggleMute()">
         <ion-icon [name]="isMuted ? 'mic-off-outline' : 'mic-outline'"></ion-icon>
       </ion-button>
@@ -20,10 +20,10 @@
   <div id="call-container"></div>
 
   <!-- Android lock-screen incoming overlay -->
-  <div *ngIf="isLockscreenIncoming && !isInCall" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);z-index:9999;display:flex;flex-direction:column;">
+  <div *ngIf="isLockscreenIncoming && !isInCall" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);z-index:9999;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;">
     
     <!-- Main content area -->
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;">
+    <div style="flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(40px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 40px max(20px, env(safe-area-inset-left));">
       
       <!-- Caller avatar -->
       <div style="width:140px;height:140px;border-radius:70px;background:linear-gradient(135deg, #4CAF50, #2196F3);display:flex;align-items:center;justify-content:center;margin-bottom:30px;box-shadow:0 8px 32px rgba(0,0,0,0.3);">
@@ -42,7 +42,7 @@
     </div>
 
     <!-- Bottom action area -->
-    <div style="padding:40px 60px 60px;display:flex;justify-content:space-between;align-items:center;">
+    <div style="padding:40px max(24px, env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));width:100%;max-width:480px;margin:0 auto;box-sizing:border-box;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;">
       
       <!-- Reject button -->
       <div style="position:relative;">
@@ -72,10 +72,10 @@
   </div>
 
   <!-- Outgoing call overlay -->
-  <div *ngIf="isOutgoingCall && !isInCall" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);z-index:9999;display:flex;flex-direction:column;">
+  <div *ngIf="isOutgoingCall && !isInCall" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);z-index:9999;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;">
     
     <!-- Main content area -->
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;">
+    <div style="flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(40px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 40px max(20px, env(safe-area-inset-left));">
       
       <!-- Contact avatar(s) -->
       <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:30px;">
@@ -126,7 +126,7 @@
     </div>
 
     <!-- Bottom action area -->
-    <div style="padding:40px 60px 60px;display:flex;justify-content:center;align-items:center;">
+    <div style="padding:40px max(24px, env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));width:100%;max-width:480px;margin:0 auto;box-sizing:border-box;flex-shrink:0;display:flex;justify-content:center;align-items:center;">
       
       <!-- End call button -->
       <div style="position:relative;">

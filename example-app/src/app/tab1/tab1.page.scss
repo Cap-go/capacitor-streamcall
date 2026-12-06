@@ -2,7 +2,7 @@
   ion-content {
     --background: transparent;
   }
-  
+
   &::part(background) {
     background: transparent;
   }
@@ -13,35 +13,71 @@
   background: transparent !important;
 }
 
+// Fluid column that stays readable on wide screens (unfolded foldables, tablets, landscape)
+// and keeps clear of side safe areas (Duo cover camera cluster, landscape notch).
 .magicDiv {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px max(20px, var(--ion-safe-area-right, 0px)) 20px max(20px, var(--ion-safe-area-left, 0px));
+
+  > .ion-padding {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  ion-card {
+    margin: 0;
+  }
 }
 
-.login-buttons, .call-buttons {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
+.login-buttons,
+.call-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .call-buttons {
-    margin-top: 10px;
-    
-    ion-button {
-        --padding-start: 20px;
-        --padding-end: 20px;
-        
-        ion-icon {
-            margin-right: 8px;
-        }
+  margin-top: 10px;
+
+  ion-button {
+    --padding-start: 20px;
+    --padding-end: 20px;
+    max-width: 100%;
+
+    ion-icon {
+      margin-right: 8px;
     }
+  }
 }
 
 .call-status {
-  margin-left: auto;
-  margin-right: auto;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  h3 {
+    white-space: pre-wrap;
+  }
+}
+
+.bottom-input {
+  position: sticky;
+  bottom: 0;
+  box-sizing: border-box;
+  padding: 8px max(16px, var(--ion-safe-area-right, 0px)) 8px max(16px, var(--ion-safe-area-left, 0px));
+  background: var(--ion-background-color);
+  border-top: 1px solid var(--ion-border-color);
+
+  ion-item {
+    max-width: 720px;
+    margin: 0 auto;
+  }
 }
