@@ -128,11 +128,12 @@
   </div>
   
   <!-- Always visible input at bottom for testing keyboard during calls -->
-  <div class="ion-padding" style="position: sticky; bottom: 0; background: var(--ion-background-color); border-top: 1px solid var(--ion-border-color);">
+  <div class="bottom-input">
     <ion-item>
-      <ion-label position="floating">Test keyboard resize (always visible)</ion-label>
-      <ion-input 
-        type="text" 
+      <ion-input
+        type="text"
+        label="Keyboard test (always visible)"
+        labelPlacement="floating"
         placeholder="Type here during calls to test keyboard"
         [(ngModel)]="bottomTestInput">
       </ion-input>

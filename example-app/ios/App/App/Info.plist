@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
   <dict>
+    <key>CAPACITOR_STREAM_VIDEO_APIKEY</key>
+    <string>vq4zdsazqxd7</string>
+    <key>NSCameraUsageDescription</key>
+    <string>The camera is used for video calls.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>The microphone is used for audio and video calls.</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
