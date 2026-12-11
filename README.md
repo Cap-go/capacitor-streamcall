@@ -312,8 +312,6 @@ export class CallService {
 }
 ```
 
-## API
-
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -322,6 +320,8 @@ export class CallService {
 - [`@capgo/capacitor-twilio-video`](https://github.com/Cap-go/capacitor-twilio-video) ([docs](https://capgo.app/docs/plugins/twilio-video/)) — GetStream Video/Audio calling SDK integration. Alternative full-SDK calling backend to Twilio.
 
 <!-- capgo-related-plugins:end -->
+
+## API
 
 <docgen-index>
 
