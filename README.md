@@ -1,6 +1,10 @@
-# @capgo/capacitor-stream-call
+# Capacitor StreamCall Plugin: Video Calls with the Stream Video SDK
+
+<a id="capgocapacitor-stream-call"></a>
 
 Add video and audio calls to your Capacitor app with the Stream Video SDK, including incoming call handling and native call screens on iOS and Android.
+
+`@capgo/capacitor-stream-call` is a Capacitor plugin for iOS, Android and Web, usable in Ionic and plain Capacitor apps. It wraps the Stream Video SDK, with CallKit and VoIP push on iOS, a full screen incoming call notification on Android, and the Stream video client on the web.
 
 <a href="https://capgo.app/?ref=plugin_streamcall"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-streamcall" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
@@ -40,9 +44,11 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 
 ## Documentation
 
-The most complete doc is available here: https://capgo.app/docs/plugins/streamcall/
+Read the full [Capacitor StreamCall plugin documentation](https://capgo.app/docs/plugins/streamcall/) on the Capgo docs, or start with the [Capacitor StreamCall getting started guide](https://capgo.app/docs/plugins/streamcall/getting-started/).
 
-## Compatibility
+<a id="compatibility"></a>
+
+## Capacitor version compatibility
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
@@ -54,18 +60,7 @@ The most complete doc is available here: https://capgo.app/docs/plugins/streamca
 
 > **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v9 for Capacitor 9). Only the latest major version is actively maintained.
 
-## Migrating from v8 to v9
-
-v9 of `@capgo/capacitor-stream-call` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
-
-```bash
-npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-stream-call@^9.0.0
-npx cap sync
-```
-
-Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
-
-No plugin API was removed: the JavaScript API of v9 is the same as v8.
+Upgrading an existing app from v8? Read [Migrating from v8 to v9](#migrating-from-v8-to-v9) before you run the install command, because v9 needs Capacitor 9 installed in the same step.
 
 ## Foldables, tablets and split screen
 
@@ -74,7 +69,9 @@ On iOS and Android, the native call UI pads itself inside the safe area on folde
 - **iPhone Duo**: the example screen and its login alert were tested on the iPhone Duo simulator (iOS 27.2) folded, unfolded and through a live fold. A live call needs a Stream account and was not part of that run.
 - **Android foldables (Galaxy Z Fold, Pixel Fold), tablets and multi-window**: the call overlay pads the system bar and display cutout insets, re-read on every fold, unfold or rotation.
 
-## Installation
+<a id="installation"></a>
+
+## Install the Capacitor StreamCall plugin
 
 You can use our AI-Assisted Setup to install the plugin. Add the Capgo skills to your AI tool using the following command:
 
@@ -97,7 +94,9 @@ npx cap sync
 
 ## Configuration
 
-### iOS Setup
+<a id="ios-setup"></a>
+
+### iOS setup for Stream video calls
 
 #### 1. API Key Configuration
 Add your Stream Video API key to `ios/App/App/Info.plist`:
@@ -142,7 +141,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
-### Android Setup
+<a id="android-setup"></a>
+
+### Android setup for Stream video calls
 
 #### 1. API Key Configuration
 Add your Stream Video API key to `android/app/src/main/res/values/strings.xml`:
@@ -220,7 +221,9 @@ Add string resources for different languages:
 </resources>
 ```
 
-## Displaying Caller Information
+<a id="displaying-caller-information"></a>
+
+## Display caller information for incoming calls
 
 When receiving incoming calls, you can access caller information including name, user ID, and profile image. This information is automatically extracted from the call data and passed through the event system.
 
@@ -312,6 +315,19 @@ export class CallService {
 }
 ```
 
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-stream-call` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-stream-call@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
+
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -321,7 +337,9 @@ export class CallService {
 
 <!-- capgo-related-plugins:end -->
 
-## API
+<a id="api"></a>
+
+## Capacitor StreamCall plugin API
 
 <docgen-index>
 
@@ -1025,7 +1043,9 @@ The JSON representation for <a href="#listvalue">`ListValue`</a> is JSON array.
 
 Construct a type with a set of properties K of type T
 
-<code>{ [P in K]: T; }</code>
+<code>{
+ [P in K]: T;
+ }</code>
 
 
 #### CallState
