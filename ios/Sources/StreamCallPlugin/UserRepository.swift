@@ -74,7 +74,7 @@ class SecureUserRepository: UserRepository, VoipTokenHandler {
             let decoder = JSONDecoder()
             do {
                 let loadedUser = try decoder.decode(User.self, from: savedUser)
-                guard let tokenValue = defaults.value(forKey: tokenKey) as? String else {
+                guard let tokenValue = defaults.string(forKey: tokenKey) else {
                     print("SecureUserRepository: User data found but no token")
                     throw ClientError.Unexpected()
                 }
@@ -96,7 +96,7 @@ class SecureUserRepository: UserRepository, VoipTokenHandler {
     }
 
     func currentVoipPushToken() -> String? {
-        defaults.value(forKey: voipPushTokenKey) as? String
+        defaults.string(forKey: voipPushTokenKey)
     }
 
     func removeCurrentUser() {
